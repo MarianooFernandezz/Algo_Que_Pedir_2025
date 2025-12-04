@@ -77,6 +77,11 @@ class Local constructor (
         listaPedidos.add(unPedido)
     }
 
+    fun eliminarPedido(unPedido: Pedido){
+        val pedidoEncontrado = listaPedidos.find { it.id == unPedido.id }
+        listaPedidos.remove(pedidoEncontrado)
+    }
+
     fun agregarPlato(unPlato: Plato){
         menu.add(unPlato)
     }

@@ -19,10 +19,22 @@ class Delivery(
     //de esta forma chekeo todas las condiciones
 ): implementaId {
     override var id: Int? = null
+    var listaPedidos: MutableList<Pedido> = mutableListOf()
+    val imagen: String = ""
+
     fun puedeAceptarPedido(pedido: Pedido): Boolean =
         pedido.estadoDelPedido == EstadoDelPedido.PREPARADO &&
         criterioAceptacion.cumple(pedido) &&
         dentroDeZona(pedido)
+
+    fun confirmarPedido(pedido: Pedido) { //revisar
+        listaPedidos.add(pedido)
+    }
+
+    fun entregarPedido(pedido: Pedido) {
+        listaPedidos.remove(pedido)
+        pedido.local.eliminarPedido(pedido)
+    }
 
 
     fun dentroDeZona(pedido: Pedido) : Boolean{

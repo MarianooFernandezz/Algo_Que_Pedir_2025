@@ -10,6 +10,8 @@ import org.springframework.beans.factory.InitializingBean
 import org.springframework.stereotype.Service
 import algoQuePedir.domain.Plato
 import java.time.LocalDateTime
+import org.uqbar.geodds.Point
+import org.uqbar.geodds.Polygon
 
 @Service
 class AppBootstrap(
@@ -40,19 +42,41 @@ class AppBootstrap(
     lateinit var cliente1: Usuario
     lateinit var usuarioFalopa: Usuario
 
+    lateinit var delivery1: Delivery
+    lateinit var delivery2: Delivery
+
     override fun afterPropertiesSet() {
         this.initializeUser()
         this.initializeAdminUser()
         this.initializeIngredients()
         this.initializeLocales()
         this.initializePlatos()
+        this.initializeDelivery()
         this.finalizeUsuariosMock()
 
         repoLocal.coleccion = localRepository.coleccion
         repoUsuario.coleccion = usuarioRepository.coleccion
     }
 
+    val zona = Polygon().apply {
+        add(Point(0.0, 0.0))
+        add(Point(0.0, 10.0))
+        add(Point(10.0, 10.0))
+        add(Point(10.0, 0.0))
+    }
     // --- Step 1 & 5 Helper Functions ---
+    fun initializeDelivery() {
+        delivery1 = Delivery(
+            datos = DatosPersonales(
+                nombre = "Juan",
+                        apellido = "Perez",
+                        username = "deli1",
+                        password = "123",
+            ),
+            zonaTrabajo = zona,
+            criterioAceptacion = SencilloDel
+        )
+    }
 
     fun initializeUser() {
         cliente1 = Usuario (
@@ -69,9 +93,9 @@ class AppBootstrap(
 
         usuarioFalopa = Usuario(
             datos = DatosPersonales(
-                nombre = "Falopa",
+                nombre = "Raton",
                 apellido = "Perez",
-                username = "falopa200",
+                username = "aloha123",
                 password = "123"
             ),
             fechaNacimiento = "01012000",
@@ -183,8 +207,8 @@ class AppBootstrap(
                 usuarioRepository.create(it)
             }
 
-        val clienteFalopa = usuarioRepository.buscar("falopa200").firstOrNull()
-            ?: pedidos.first { it.cliente.datos.username == "falopa200" }.cliente.also {
+        val clienteFalopa = usuarioRepository.buscar("Raton").firstOrNull()
+            ?: pedidos.first { it.cliente.datos.username == "aloha123" }.cliente.also {
                 usuarioRepository.create(it)
             }
 
